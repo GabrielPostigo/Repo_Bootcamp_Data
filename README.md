@@ -11,3 +11,13 @@ Con esto tendríamos el entorno instaldo, pero, para hacer que funcione el kerne
 ```bash
 python -m pip install ipykernel
 ```
+
+Para poder generar el archivo `requirements.txt` es mediante el comando:
+```bash
+pip freeze > requirements.txt
+```
+
+Y para poder instalar los modulos que hay indicados en `requirements.txt`, se hace mediante:
+```bash
+pip install -r requirements.txt
+```
