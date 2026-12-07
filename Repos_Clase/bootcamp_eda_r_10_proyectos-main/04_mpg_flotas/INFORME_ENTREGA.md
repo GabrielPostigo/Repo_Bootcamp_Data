@@ -1,7 +1,7 @@
 # Informe individual — Catálogo de eficiencia de automóviles
 
-**Autor/a:** [completar]  
-**Fecha:** [completar]  
+**Autor/a:** Gabriel  
+**Fecha:** Puente del 5 al 8 de Diciembre 2026
 **Versión de los datos:** `datos/datos.csv`
 
 ## 1. Problema de negocio
