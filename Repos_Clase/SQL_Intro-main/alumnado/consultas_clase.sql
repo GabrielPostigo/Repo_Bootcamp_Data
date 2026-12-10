@@ -38,7 +38,8 @@ WHERE o.order_id BETWEEN 101 AND 102;	-- IN (101, 102) <-- version alternativa
 
 -- Abrir customers e identificar al cliente asociado
 SELECT *
-FROM customers c, orders o
+FROM orders o
+INNER JOIN customers c
 WHERE o.customer_id = c.customer_id;
 
 -- Condiciones
