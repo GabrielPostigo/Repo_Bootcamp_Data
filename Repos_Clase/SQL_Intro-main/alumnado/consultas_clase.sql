@@ -1,0 +1,117 @@
+SELECT *			-- Selecciona todos las columnas
+FROM customers c 	-- De la tabla customers (que le asignamos alias c)
+limit 5;			-- que nos muestre solo los 5 primeros registros
+
+-- Lo mismo, pero, solo devuelve las columnas indicadas
+SELECT order_id, customer_id, amount 
+FROM orders o 
+LIMIT 5;
+
+-- Uso de AS para cambiar el nombre de la columna devuelta
+SELECT order_id, amount AS importe_euros  -- sin AS también hace el mismo efecto
+FROM orders o 
+LIMIT 5;
+
+-- Crear una columna calculada
+SELECT order_id,
+	amount,
+	amount * 0.10 AS tasa_simulada
+FROM orders o
+LIMIT 5;
+
+-- ejemplo WHERE
+SELECT order_id, customer_id, amount 
+FROM orders o 
+WHERE o.order_status == 'pending';
+
+-- WHERE pero no recuerdo el estado
+SELECT order_id, customer_id, amount 
+FROM orders o 
+WHERE o.order_status LIKE 'p%';		-- aquel estado que empiece con p
+									-- si pones 'pend%g', te devuelve todo lo que empieza con 'pend'
+									-- y termina por 'g'
+
+-- Comparar pedidos 101 y 102
+SELECT *
+FROM orders o
+WHERE o.order_id BETWEEN 101 AND 102;	-- IN (101, 102) <-- version alternativa
+
+-- Abrir customers e identificar al cliente asociado
+SELECT *
+FROM customers c, orders o
+WHERE o.customer_id = c.customer_id;
+
+-- Condiciones
+SELECT order_id, customer_id, amount 
+FROM orders o 
+WHERE (o.order_status = 'pending' OR o.order_status = 'cancelled')	-- condición de OR
+	AND o.amount >= 50;												-- condición de AND
+-- En este caso, por el parentesis, OR tiene prioridad
+
+-- Sin separación de parentesis
+SELECT order_id, customer_id, amount 
+FROM orders o 
+WHERE o.order_status = 'pending' 
+	OR o.order_status = 'cancelled'
+	AND o.amount >= 50;
+-- AND tiene prioridad antes que OR
+
+-- Operador NOT
+SELECT order_id, customer_id, amount 
+FROM orders o 
+WHERE NOT o.order_status = 'cancelled'		-- aquí != también valdrían			
+
+
+-- Muestra los pedidos cuyo estado sea paid.
+SELECT *
+FROM orders o
+WHERE o.order_status = 'paid';
+
+-- Muestra los pedidos de región Norte.
+SELECT *
+FROM orders o
+WHERE o.region = 'Norte';
+
+-- Muestra los pedidos con importe inferior a 60 €.
+SELECT *
+FROM orders o
+WHERE o.amount < 60;
+
+-- Muestra los pedidos paid de importe superior a 100 €.
+SELECT *
+FROM orders o
+WHERE o.order_status = 'paid' 
+	AND o.amount>100;
+
+-- Muestra los pedidos pendientes o cancelados que tengan importe de al menos 50 €. Usa paréntesis.
+SELECT *
+FROM orders o
+WHERE (o.order_status = 'pending' OR o.order_status = 'cancelled')
+	AND o.amount >= 50
+-- Explica cuál de las consultas anteriores necesita OR y por qué.
+
+-- Reto final individual
+SELECT order_id as identificador,
+		customer_id AS cliente,
+		order_status AS estado, 
+		amount AS Importe_a_pagar
+FROM orders o
+WHERE upper(o.region) = 'SUR' 				-- Hacemos que sea todo en mayus para que coincida
+	AND lower(o.order_status)='pending'		-- Hacemos que sea todo en minus para que coincida
+	AND o.amount>=60;
+
+/*
+	- Devuelve los pedidos 102, 106 y 110
+	- Ha devuelto un total de 3 registros
+	- Como interpretación que puedo darle es que hay
+*/
+
+-- Mismo ejercico pero revertiendo la condición
+SELECT order_id as identificador,
+		customer_id AS cliente,
+		order_status AS estado, 
+		amount AS Importe_a_pagar
+FROM orders o
+WHERE NOT (upper(o.region) != 'SUR'
+	OR lower(o.order_status) !='pending'
+	OR o.amount < 60)
