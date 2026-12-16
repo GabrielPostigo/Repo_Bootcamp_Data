@@ -137,3 +137,55 @@ SELECT COUNT(*) AS pedidos,
 FROM orders o
 INNER JOIN variables_dummies as d
 ON o.order_id = d.order_id;
+
+-- Filtrado de grupos
+
+-- Regiones con ventas superiores a 150
+SELECT region, SUM(amount) AS ventas
+FROM orders o
+WHERE o.order_status = 'paid'
+GROUP BY o.region 
+HAVING SUM(o.amount) >= 150
+ORDER BY o.region;
+
+/*
+	Importante, HAVING solo se usa habiendo hecho una agrupación(GROUP BY)
+*/
+
+-- CLientes recurrentes (más de 3 pedidos)
+SELECT customer_id, COUNT(*) AS pedidos
+FROM orders o 
+GROUP BY o.customer_id
+HAVING COUNT(*) >= 3
+ORDER BY o.customer_id;
+
+-- Sacar la relacion 1:1 o 1:n entre orders y order_items
+SELECT COUNT(*) AS Registros,
+	COUNT(DISTINCT i.order_id) AS Ordenes
+FROM order_items i;
+
+/*
+	Devuelve que hay 30 registros de objetos, pero 15 IDs de pedidos
+	Esto indica que la relación 1:n	
+*/
+
+-- == Inner Joins ==
+
+-- Muestre el pedido, el nombre del cliente y el coste
+SELECT o.order_id, c.customer_name, o.amount
+FROM orders o 
+INNER JOIN customers c
+ON o.customer_id = c.customer_id
+ORDER BY o.order_id;
+
+-- Muestra cada pedido, con sus productos y precio asignado
+SELECT o.order_id, i.item_id, i.price
+FROM orders o 
+INNER JOIN order_items i
+ON o.order_id = i.order_id 
+ORDER BY i.item_id;
+
+-- 
+SELECT SUM(o.amount) AS suma_duplicada
+FROM orders o JOIN order_items i
+ON o.order_id = i.order_id;

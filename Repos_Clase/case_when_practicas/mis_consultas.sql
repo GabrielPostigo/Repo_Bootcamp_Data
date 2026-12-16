@@ -1,4 +1,4 @@
--- SQL 03 | Completa cada consulta y ejecútala individualmente.
+    -- SQL 03 | Completa cada consulta y ejecútala individualmente.
 -- Solo SELECT. No modificar tienda.db.
 
 -- A1. Etiqueta binaria
@@ -150,6 +150,29 @@ FROM orders o
 GROUP BY region;
 
 -- D1. Informe final
--- Construye un informe por región: total pedidos, pagados, pendientes, ventas pagadas, ticket medio pagado, clientes pagadores distintos y porcentaje de pedidos pagados. Ordena por ventas pagadas descendente y región. Explica dos conclusiones y verifica sumas globales.
+/*
+    Construye un informe por región: 
+    - total pedidos
+    - pagados 
+    - pendientes
+    - ventas pagadas
+    - ticket medio pagado
+    - clientes pagadores distintos 
+    - porcentaje de pedidos pagados
+    
+    Ordena por ventas pagadas descendente y región. 
+    Explica dos conclusiones y verifica sumas globales.
+*/
 -- Escribe tu consulta aquí:
+SELECT region,
+    COUNT(order_id) AS Total_Pedidos,
+    COUNT(CASE WHEN order_status = 'paid' THEN 1 END) AS Pagados,
+    COUNT(CASE WHEN order_status = 'pending' THEN 1 END) AS Pendientes,
+    SUM(CASE WHEN order_status = 'paid' THEN amount END) AS ventas_Pagadas,
+    ROUND(AVG(CASE WHEN order_status = 'paid' THEN amount END),2) AS Ticket_medio_pagado,
+    COUNT(DISTINCT CASE WHEN order_status = 'paid' THEN customer_id END) AS Clientes_Pagadores,
+    ROUND((COUNT(CASE WHEN order_status = 'paid' THEN order_id END) * 100 / COUNT(order_id)), 2) AS porc_ped_Pagados
+FROM orders o
+GROUP BY o.region
+ORDER BY ventas_Pagadas DESC, region;
 
