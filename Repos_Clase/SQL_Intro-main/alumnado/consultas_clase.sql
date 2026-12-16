@@ -115,4 +115,25 @@ SELECT order_id as identificador,
 FROM orders o
 WHERE NOT (upper(o.region) != 'SUR'
 	OR lower(o.order_status) !='pending'
-	OR o.amount < 60)
+	OR o.amount < 60);
+
+
+WITH variables_dummies AS (
+	SELECT order_id, order_status,
+		CASE WHEN order_status = 'paid' THEN 1 ELSE 0 END AS paid_dummie,
+		CASE WHEN order_status = 'pending' THEN 1
+		ELSE 0 END pending_dummie,
+		CASE WHEN order_status = 'cancelled' THEN 1
+		ELSE 0 END cancelled_dummie,
+		CASE WHEN order_status IS NULL THEN 1
+		ELSE 0 END status_null_dummie
+	FROM orders o
+)
+
+SELECT COUNT(*) AS pedidos,
+	SUM(o.amount) AS total_amount,
+	SUM(d.paid_dummie) AS pedidos_pagados,
+	SUM(o.amount * d.paid_dummie) AS paid_amount
+FROM orders o
+INNER JOIN variables_dummies as d
+ON o.order_id = d.order_id;
